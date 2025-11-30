@@ -1,0 +1,398 @@
+:root{
+  /* brand */
+  --brand-1: #ff7a00;       /* primary orange */
+  --brand-1-rgb: 255,122,0;
+  --brand-2: #ffb46a;       /* lighter accent */
+
+  /* surfaces & ink */
+  --bg-1:   #0b0b0f;        /* dark background */
+  --card:   #121217;
+  --ink-1:  var(--brand-1); /* headings now orange */
+  --ink-2:  #ffb46a;        /* body text lighter orange */
+  --muted:  #ffb46a88;      /* semi-transparent accent */
+
+  /* bootstrap sync */
+  --bs-primary: var(--brand-1);
+  --bs-primary-rgb: var(--brand-1-rgb);
+  --bs-body-color: var(--ink-2);
+  --bs-body-bg: var(--bg-1);
+  --bs-border-radius: 12px;
+
+  /* components */
+  --nav-bg: linear-gradient(90deg, #0d0d12, #111118);
+  --border-weak: rgba(255,255,255,.06);
+  --shadow-soft: 0 10px 24px rgba(0,0,0,.35);
+}
+
+
+
+/* ---------- Base ---------- */
+html, body { background: var(--bs-body-bg); color: var(--bs-body-color); }
+.container { max-width: 1100px; }
+
+/* Links */
+a { color: var(--brand-1); }
+a:hover { color: #ff8d24; }
+
+/* Navbar */
+.navbar-app{
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--border-weak);
+  /* backdrop-filter: saturate(160%) blur(6px); */
+}
+.navbar-app .navbar-brand{ color: var(--ink-1); font-weight: 700; }
+.navbar-app .nav-link{ color: var(--ink-2); }
+.navbar-app .nav-link.active{ color: var(--ink-1); border-bottom: 2px solid var(--brand-1); }
+
+/* Cards */
+.card{
+  background: var(--card);
+  border: 1px solid var(--border-weak);
+  box-shadow: var(--shadow-soft);
+  border-radius: 16px;
+}
+.card-title{ color: var(--ink-1); }
+
+/* Buttons */
+.btn{ border-radius: 12px; }
+.btn-primary{
+  background: var(--brand-1);
+  border-color: var(--brand-1);
+}
+.btn-primary:hover{
+  filter: brightness(1.08);
+  border-color: var(--brand-1);
+}
+.btn-outline-secondary{
+  color: var(--ink-2);
+  border-color: var(--border-weak);
+}
+.btn-outline-secondary:hover{
+  color: var(--ink-1);
+  border-color: var(--ink-1);
+}
+.btn-soft{
+  background: rgba(var(--brand-1-rgb), .12);
+  color: rgb(var(--brand-1-rgb));
+  border-color: transparent;
+}
+.btn-soft:hover{ background: rgba(var(--brand-1-rgb), .18); }
+
+/* Inputs */
+.form-control, .form-select{
+  background: #0f0f15;
+  color: var(--ink-2);
+  border-color: var(--border-weak);
+}
+.form-control::placeholder{ color: #80838b; }
+.form-control:focus, .form-select:focus{
+  background: #111118;
+  color: var(--ink-1);
+  box-shadow: 0 0 0 .25rem rgba(var(--brand-1-rgb), .2);
+  border-color: rgba(var(--brand-1-rgb), .65);
+}
+
+/* Table */
+.table{
+  --bs-table-bg: transparent;
+  color: var(--ink-2);
+  border-collapse: separate;
+  border-spacing: 0 10px;
+}
+/* ---------- Table header accent ---------- */
+.table thead th {
+  color: var(--brand-1) !important;    /* bright orange text */
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border-bottom: 2px solid rgba(255,122,0,0.3);
+  background-color: #0f0f15;           /* match dark background */
+}
+
+/* Keep table body text legible on dark bg */
+.table tbody td {
+  color: var(--ink-2);
+}
+
+/* Optional: highlight sorted or hovered header */
+.table thead th:hover {
+  color: #ff9a33;                      /* lighter orange on hover */
+  border-bottom-color: rgba(255,180,106,.6);
+  cursor: pointer;
+}
+
+/* Optional: zebra stripe rows for contrast */
+.table-striped tbody tr:nth-of-type(odd) {
+  background-color: #0e0e14;
+}
+
+/* Badges/Chips */
+.badge.rounded-pill{ padding: .45rem .7rem; }
+.badge.text-bg-secondary{
+  background: rgba(255,255,255,.12) !important;
+  color: var(--ink-1) !important;
+  border: 1px solid var(--border-weak);
+}
+.chip{
+  display:inline-flex; align-items:center; gap:.4rem;
+  background: rgba(var(--brand-1-rgb), .12);
+  color: rgb(var(--brand-1-rgb));
+  border-radius: 999px; padding: .35rem .6rem;
+}
+.chip .x{ line-height: 0; border: 0; background: transparent; color: inherit; opacity: .85; }
+.chip .x:hover{ opacity: 1; }
+
+/* Progress bars */
+.progress{ height: 10px; border-radius: 999px; background: #1a1a22; }
+.progress-bar{ background: var(--brand-1); border-radius: 999px; }
+
+/* Utilities */
+.text-ink-1{ color: var(--ink-1); }
+.text-ink-2{ color: var(--ink-2); }
+.shadow-soft{ box-shadow: var(--shadow-soft); }
+
+/* Small transitions */
+a, .btn, .form-control, .form-select{ transition: all .15s ease; }
+
+/* ---------- Layout Sizing ---------- */
+html, body, #root, .app-root {
+  min-height: 100vh;
+  background: var(--bg-1);
+  color: var(--ink-2);
+}
+
+/* Make <main> fill remaining space under navbar */
+.app-root main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Responsive container width */
+.container {
+  width: 100%;
+  max-width: 1100px;
+  padding: 1rem;
+  margin: 0 auto;
+}
+
+/* Allow small screens to stack cleanly */
+@media (max-width: 768px) {
+  .container {
+    padding: 0.75rem;
+  }
+  .navbar-app .nav-link {
+    font-size: 0.9rem;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--brand-1);
+}
+
+.navbar-app .nav-link,
+.card-title,
+.btn,
+label,
+strong {
+  color: var(--ink-1);
+}
+
+p, small, span, li, td, th {
+  color: var(--ink-2);
+}
+
+a:hover, .nav-link:hover, .btn-primary:hover {
+  text-shadow: 0 0 8px rgba(255,122,0,.6);
+}
+
+/* ===== Visual polish pack ============================================== */
+
+/* Full-viewport gradient backdrop with subtle radial glow */
+.app-root {
+  position: relative;
+  isolation: isolate;              /* keep glow behind content */
+}
+.app-root::before {
+  content: "";
+  position: fixed;
+  inset: -20vmax;                  /* overflow so it always covers */
+  z-index: -1;
+  background:
+    radial-gradient(75vmax 75vmax at 10% -10%, rgba(255,122,0,.12), transparent 55%),
+    radial-gradient(60vmax 60vmax at 110% 0%, rgba(255,180,106,.10), transparent 60%),
+    linear-gradient(180deg, #0b0b0f, #0b0b0f);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Smooth layout rhythm */
+.container { max-width: 1120px; }
+.section { margin-block: 1.25rem 1.75rem; }
+
+/* Navbar: glassy + pill links */
+.navbar-app{
+  background: color-mix(in srgb, #0d0d12 88%, transparent);
+  border-bottom: 1px solid var(--border-weak);
+  backdrop-filter: saturate(160%) blur(8px);
+}
+.navbar-app .nav-link{
+  padding: .4rem .8rem;
+  border-radius: 999px;
+}
+.navbar-app .nav-link.active{
+  background: rgba(var(--brand-1-rgb), .16);
+  color: var(--ink-1);
+  border-bottom: 0;
+}
+
+/* Cards: lift, glow, and spacing */
+.card{
+  border-radius: 18px;
+  border: 1px solid var(--border-weak);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,0)) ,
+    var(--card);
+  box-shadow: 0 10px 28px rgba(0,0,0,.38);
+}
+.card .card-body { padding: 1.1rem 1.1rem; }
+.card:hover{
+  transform: translateY(-2px);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  border-color: rgba(255,122,0,.25);
+  box-shadow: 0 16px 36px rgba(0,0,0,.5), 0 0 0 1px rgba(255,122,0,.12) inset;
+}
+
+/* Headings: subtle accent underline */
+.card-title, h1, h2, h3 {
+  position: relative;
+}
+.card-title::after, h1::after, h2::after, h3::after{
+  content:"";
+  display:block;
+  width: 48px; height: 3px;
+  margin-top: .4rem;
+  background: linear-gradient(90deg, var(--brand-1), transparent);
+  border-radius: 4px;
+}
+
+/* Buttons: soft + ghost variants */
+.btn{ border-radius: 12px; }
+.btn-soft{
+  background: rgba(var(--brand-1-rgb), .14);
+  color: rgb(var(--brand-1-rgb));
+  border: 1px solid rgba(var(--brand-1-rgb), .22);
+}
+.btn-soft:hover{ background: rgba(var(--brand-1-rgb), .2); }
+.btn-ghost{
+  background: transparent;
+  color: var(--ink-2);
+  border: 1px dashed var(--border-weak);
+}
+.btn-ghost:hover{
+  color: var(--ink-1);
+  border-color: rgba(var(--brand-1-rgb), .5);
+}
+
+/* Inputs: glowing focus, better contrast */
+.form-control, .form-select{
+  background: #0f0f15;
+  color: var(--ink-2);
+  border-color: var(--border-weak);
+}
+.form-control:focus, .form-select:focus{
+  background: #111118;
+  color: var(--ink-1);
+  border-color: rgba(var(--brand-1-rgb), .7);
+  box-shadow: 0 0 0 .22rem rgba(var(--brand-1-rgb), .22);
+}
+
+/* Tables: zebra, sticky header, compact on md-down */
+.table thead th{
+  position: sticky; top: 0;
+  background: #0f0f15;
+  z-index: 1;
+}
+.table-striped tbody tr:nth-of-type(odd){
+  background-color: #0e0e14;
+}
+.table-hover tbody tr:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 10px 18px rgba(0,0,0,.45);
+}
+
+/* Empty states */
+.empty {
+  padding: 2rem 1rem;
+  text-align: center;
+  border: 1px dashed var(--border-weak);
+  border-radius: 14px;
+  color: var(--muted);
+}
+
+/* Subtle entrance animation */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp .35s ease both; }
+.card, .table, .navbar-app, .section { animation: fadeUp .35s ease both; }
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce){
+  * { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
+
+/* Sideways scroll fixes (keep only vertical scroll) */
+html, body { overflow-x: hidden; }
+* { box-sizing: border-box; max-width: 100%; }
+.table-responsive, .row, .container, .card, .app-root main { overflow-x: auto; }
+
+/* ---------- Button text always visible ---------- */
+
+/* Ensure all buttons show text, no hover-only reveal */
+.btn,
+.btn-sm,
+.btn-outline-secondary,
+.btn-outline-danger,
+.btn-outline-primary,
+.btn-outline-success,
+/* Primary (orange) buttons: use dark text for contrast */
+.btn-primary {
+  color: #0b0b0f !important;      /* readable on orange bg */
+  font-weight: 600;
+}
+.btn-primary:disabled {
+  color: #0b0b0f !important;
+  opacity: .7;
+}
+
+/* Outline buttons: make sure text is visible on dark bg */
+.btn-outline-primary,
+.btn-outline-success,
+.btn-outline-danger,
+.btn-outline-secondary {
+  color: var(--ink-2) !important;
+  border-color: var(--border-weak);
+  background: transparent;
+}
+.btn-outline-primary:hover,
+.btn-outline-success:hover,
+.btn-outline-danger:hover,
+.btn-outline-secondary:hover {
+  color: var(--brand-1) !important;
+  border-color: var(--brand-1);
+  background: rgba(var(--brand-1-rgb), .12);
+}
+
+/* Action buttons inside tables: give room for their labels */
+.btn-group .btn {
+  min-width: 96px;                 /* "Edit", "Remove" always visible */
+}
+
+/* (Optional) List group active state: swap the bootstrap blue for orange */
+.list-group-item.active {
+  background: rgba(var(--brand-1-rgb), .25);
+  border-color: var(--brand-1);
+  color: var(--ink-1);
+}
